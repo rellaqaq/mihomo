@@ -70,6 +70,7 @@ type tunSchema struct {
 	MTU         *uint32 `yaml:"mtu" json:"mtu,omitempty"`
 	GSO         *bool   `yaml:"gso" json:"gso,omitempty"`
 	GSOTCP4Only *bool   `yaml:"gso-tcp4-only" json:"gso-tcp4-only,omitempty"`
+	GSOTCPOnly  *bool   `yaml:"gso-tcp-only" json:"gso-tcp-only,omitempty"`
 	GSOMaxSize  *uint32 `yaml:"gso-max-size" json:"gso-max-size,omitempty"`
 	//Inet4Address           *[]netip.Prefix `yaml:"inet4-address" json:"inet4-address,omitempty"`
 	Inet6Address                          *[]netip.Prefix `yaml:"inet6-address" json:"inet6-address,omitempty"`
@@ -165,6 +166,9 @@ func pointerOrDefaultTun(p *tunSchema, def LC.Tun) LC.Tun {
 		}
 		if p.GSOTCP4Only != nil {
 			def.GSOTCP4Only = *p.GSOTCP4Only
+		}
+		if p.GSOTCPOnly != nil {
+			def.GSOTCPOnly = *p.GSOTCPOnly
 		}
 		if p.GSOMaxSize != nil {
 			def.GSOMaxSize = *p.GSOMaxSize

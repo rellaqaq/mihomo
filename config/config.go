@@ -281,6 +281,7 @@ type RawTun struct {
 	MTU         uint32 `yaml:"mtu" json:"mtu,omitempty"`
 	GSO         bool   `yaml:"gso" json:"gso,omitempty"`
 	GSOTCP4Only bool   `yaml:"gso-tcp4-only" json:"gso-tcp4-only,omitempty"`
+	GSOTCPOnly  bool   `yaml:"gso-tcp-only" json:"gso-tcp-only,omitempty"`
 	GSOMaxSize  uint32 `yaml:"gso-max-size" json:"gso-max-size,omitempty"`
 	//Inet4Address           []netip.Prefix `yaml:"inet4-address" json:"inet4-address,omitempty"`
 	Inet6Address                          []netip.Prefix `yaml:"inet6-address" json:"inet6-address,omitempty"`
@@ -1670,8 +1671,14 @@ func parseIPV6(rawCfg *RawConfig) {
 }
 
 func parseTun(rawTun RawTun, dns *DNS, general *General) error {
-	if rawTun.GSO && rawTun.GSOTCP4Only {
-		return errors.New("tun.gso and tun.gso-tcp4-only are mutually exclusive")
+	enabledGSOModes := 0
+	for _, enabled := range []bool{rawTun.GSO, rawTun.GSOTCP4Only, rawTun.GSOTCPOnly} {
+		if enabled {
+			enabledGSOModes++
+		}
+	}
+	if enabledGSOModes > 1 {
+		return errors.New("tun.gso, tun.gso-tcp4-only, and tun.gso-tcp-only are mutually exclusive")
 	}
 	tunAddressPrefix := dns.FakeIPRange
 	if !tunAddressPrefix.IsValid() {
@@ -1690,6 +1697,7 @@ func parseTun(rawTun RawTun, dns *DNS, general *General) error {
 		MTU:                                   rawTun.MTU,
 		GSO:                                   rawTun.GSO,
 		GSOTCP4Only:                           rawTun.GSOTCP4Only,
+		GSOTCPOnly:                            rawTun.GSOTCPOnly,
 		GSOMaxSize:                            rawTun.GSOMaxSize,
 		Inet4Address:                          []netip.Prefix{tunAddressPrefix},
 		Inet6Address:                          rawTun.Inet6Address,
