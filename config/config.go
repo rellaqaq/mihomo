@@ -278,9 +278,10 @@ type RawTun struct {
 	AutoRoute           bool       `yaml:"auto-route" json:"auto-route"`
 	AutoDetectInterface bool       `yaml:"auto-detect-interface" json:"auto-detect-interface"`
 
-	MTU        uint32 `yaml:"mtu" json:"mtu,omitempty"`
-	GSO        bool   `yaml:"gso" json:"gso,omitempty"`
-	GSOMaxSize uint32 `yaml:"gso-max-size" json:"gso-max-size,omitempty"`
+	MTU         uint32 `yaml:"mtu" json:"mtu,omitempty"`
+	GSO         bool   `yaml:"gso" json:"gso,omitempty"`
+	GSOTCP4Only bool   `yaml:"gso-tcp4-only" json:"gso-tcp4-only,omitempty"`
+	GSOMaxSize  uint32 `yaml:"gso-max-size" json:"gso-max-size,omitempty"`
 	//Inet4Address           []netip.Prefix `yaml:"inet4-address" json:"inet4-address,omitempty"`
 	Inet6Address                          []netip.Prefix `yaml:"inet6-address" json:"inet6-address,omitempty"`
 	IPRoute2TableIndex                    int            `yaml:"iproute2-table-index" json:"iproute2-table-index,omitempty"`
@@ -1669,6 +1670,9 @@ func parseIPV6(rawCfg *RawConfig) {
 }
 
 func parseTun(rawTun RawTun, dns *DNS, general *General) error {
+	if rawTun.GSO && rawTun.GSOTCP4Only {
+		return errors.New("tun.gso and tun.gso-tcp4-only are mutually exclusive")
+	}
 	tunAddressPrefix := dns.FakeIPRange
 	if !tunAddressPrefix.IsValid() {
 		tunAddressPrefix = netip.MustParsePrefix("198.18.0.1/16")
@@ -1685,6 +1689,7 @@ func parseTun(rawTun RawTun, dns *DNS, general *General) error {
 
 		MTU:                                   rawTun.MTU,
 		GSO:                                   rawTun.GSO,
+		GSOTCP4Only:                           rawTun.GSOTCP4Only,
 		GSOMaxSize:                            rawTun.GSOMaxSize,
 		Inet4Address:                          []netip.Prefix{tunAddressPrefix},
 		Inet6Address:                          rawTun.Inet6Address,

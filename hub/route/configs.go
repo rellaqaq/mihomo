@@ -67,9 +67,10 @@ type tunSchema struct {
 	AutoRoute           *bool       `yaml:"auto-route" json:"auto-route"`
 	AutoDetectInterface *bool       `yaml:"auto-detect-interface" json:"auto-detect-interface"`
 
-	MTU        *uint32 `yaml:"mtu" json:"mtu,omitempty"`
-	GSO        *bool   `yaml:"gso" json:"gso,omitempty"`
-	GSOMaxSize *uint32 `yaml:"gso-max-size" json:"gso-max-size,omitempty"`
+	MTU         *uint32 `yaml:"mtu" json:"mtu,omitempty"`
+	GSO         *bool   `yaml:"gso" json:"gso,omitempty"`
+	GSOTCP4Only *bool   `yaml:"gso-tcp4-only" json:"gso-tcp4-only,omitempty"`
+	GSOMaxSize  *uint32 `yaml:"gso-max-size" json:"gso-max-size,omitempty"`
 	//Inet4Address           *[]netip.Prefix `yaml:"inet4-address" json:"inet4-address,omitempty"`
 	Inet6Address                          *[]netip.Prefix `yaml:"inet6-address" json:"inet6-address,omitempty"`
 	IPRoute2TableIndex                    *int            `yaml:"iproute2-table-index" json:"iproute2-table-index,omitempty"`
@@ -161,6 +162,9 @@ func pointerOrDefaultTun(p *tunSchema, def LC.Tun) LC.Tun {
 		}
 		if p.GSO != nil {
 			def.GSO = *p.GSO
+		}
+		if p.GSOTCP4Only != nil {
+			def.GSOTCP4Only = *p.GSOTCP4Only
 		}
 		if p.GSOMaxSize != nil {
 			def.GSOMaxSize = *p.GSOMaxSize
