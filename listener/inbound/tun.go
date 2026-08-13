@@ -22,6 +22,7 @@ type TunOption struct {
 	GSO                                   bool           `inbound:"gso,omitempty"`
 	GSOTCP4Only                           bool           `inbound:"gso-tcp4-only,omitempty"`
 	GSOTCPOnly                            bool           `inbound:"gso-tcp-only,omitempty"`
+	GSOPairedUDP                          bool           `inbound:"gso-udp,omitempty"`
 	GSOMaxSize                            uint32         `inbound:"gso-max-size,omitempty"`
 	Inet4Address                          []netip.Prefix `inbound:"inet4-address,omitempty"`
 	Inet6Address                          []netip.Prefix `inbound:"inet6-address,omitempty"`
@@ -102,6 +103,7 @@ func NewTun(options *TunOption) (*Tun, error) {
 			GSO:                                   options.GSO,
 			GSOTCP4Only:                           options.GSOTCP4Only,
 			GSOTCPOnly:                            options.GSOTCPOnly,
+			GSOPairedUDP:                          options.GSOPairedUDP,
 			GSOMaxSize:                            options.GSOMaxSize,
 			Inet4Address:                          options.Inet4Address,
 			Inet6Address:                          options.Inet6Address,

@@ -21,6 +21,7 @@ type Tun struct {
 	GSO                                   bool           `yaml:"gso" json:"gso,omitempty"`
 	GSOTCP4Only                           bool           `yaml:"gso-tcp4-only" json:"gso-tcp4-only,omitempty"`
 	GSOTCPOnly                            bool           `yaml:"gso-tcp-only" json:"gso-tcp-only,omitempty"`
+	GSOPairedUDP                          bool           `yaml:"gso-udp" json:"gso-udp,omitempty"`
 	GSOMaxSize                            uint32         `yaml:"gso-max-size" json:"gso-max-size,omitempty"`
 	Inet4Address                          []netip.Prefix `yaml:"inet4-address" json:"inet4-address,omitempty"`
 	Inet6Address                          []netip.Prefix `yaml:"inet6-address" json:"inet6-address,omitempty"`
@@ -124,6 +125,9 @@ func (t *Tun) Equal(other Tun) bool {
 		return false
 	}
 	if t.GSOTCPOnly != other.GSOTCPOnly {
+		return false
+	}
+	if t.GSOPairedUDP != other.GSOPairedUDP {
 		return false
 	}
 	if t.GSOMaxSize != other.GSOMaxSize {

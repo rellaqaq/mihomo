@@ -390,6 +390,7 @@ func New(options LC.Tun, tunnel C.Tunnel, additions ...inbound.Addition) (l *Lis
 		GSO:                                   options.GSO,
 		GSOTCP4Only:                           options.GSOTCP4Only,
 		GSOTCPOnly:                            options.GSOTCPOnly,
+		GSOPairedUDP:                          options.GSOPairedUDP,
 		Inet4Address:                          options.Inet4Address,
 		Inet6Address:                          options.Inet6Address,
 		AutoRoute:                             options.AutoRoute,

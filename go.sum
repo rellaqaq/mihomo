@@ -214,6 +214,8 @@ github.com/rasky/go-lzo v0.0.0-20200203143853-96a758eda86e h1:dCWirM5F3wMY+cmRda
 github.com/rasky/go-lzo v0.0.0-20200203143853-96a758eda86e/go.mod h1:9leZcVcItj6m9/CfHY5Em/iBrCz7js8LcRQGTKEEv2M=
 github.com/rellaqaq/sing-tun v0.4.22-0.20260812145637-ee75f50de1a3 h1:XIZjNecBix/tRlCw+er8vaHxPERsBirkheuFNXZWjD0=
 github.com/rellaqaq/sing-tun v0.4.22-0.20260812145637-ee75f50de1a3/go.mod h1:g4I/JNplDBhXLF+aQWgFbhNeJPSXQOWS9HvLeNvkgeA=
+github.com/rellaqaq/sing-tun v0.4.22-0.20260813072634-4b5d7f82409a h1:uQJZ/q8SqxMB7+yFCc4wQWd3XN2uw04QbG2pLAMflOQ=
+github.com/rellaqaq/sing-tun v0.4.22-0.20260813072634-4b5d7f82409a/go.mod h1:g4I/JNplDBhXLF+aQWgFbhNeJPSXQOWS9HvLeNvkgeA=
 github.com/rogpeppe/go-internal v1.12.0 h1:exVL4IDcn6na9z1rAb56Vxr+CgyK3nn3O+epU5NdKM8=
 github.com/safchain/ethtool v0.3.0 h1:gimQJpsI6sc1yIqP/y8GYgiXn/NjgvpM0RNoWLVVmP0=
 github.com/safchain/ethtool v0.3.0/go.mod h1:SA9BwrgyAqNo7M+uaL6IYbxpm5wk3L7Mm6ocLW+CJUs=
